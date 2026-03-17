@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="สื่อการเรียนรู้วิทยาศาสตร์ เรื่อง งานและพลังงาน - Science Quiz Game">
+    <title>งานและพลังงาน - Science Quiz</title>
+    <!-- Favicon -->
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Prompt for Thai text -->
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- ตั้งค่า MathJax V3 ก่อนโหลด Script -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true
+            },
+            startup: {
+                typeset: false // ปิดการ typeset อัตโนมัติ เพื่อให้เราสั่งเองตอนข้อมูลพร้อม
+            }
+        };
+    </script>
+    <!-- MathJax for LaTeX Rendering -->
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+    <style>
+        html,
+        body {
+            font-family: 'Prompt', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        .mathjax-loading {
+            min-height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        /* Custom Scrollbar for formulas if too long */
+        .mathjax-loading::-webkit-scrollbar {
+            height: 6px;
+        }
+        .mathjax-loading::-webkit-scrollbar-thumb {
+            background-color: #cbd5e1;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+    <!-- Header Section -->
+    <header class="bg-gradient-to-r from-blue-600 to-indigo-700 text-white py-8 sm:py-12 text-center shadow-lg px-4 relative overflow-hidden">
+        <!-- Decorative icons -->
+        <i class="fas fa-bolt absolute top-4 left-4 sm:top-8 sm:left-12 text-white opacity-10 text-4xl sm:text-6xl"></i>
+        <i class="fas fa-cogs absolute bottom-4 right-4 sm:bottom-8 sm:right-12 text-white opacity-10 text-4xl sm:text-6xl"></i>
+        
+        <div class="max-w-4xl mx-auto relative z-10">
+            <span class="inline-block py-1 px-3 rounded-full bg-white/20 text-blue-100 text-xs sm:text-sm font-semibold tracking-wider mb-3">
+                วิทยาศาสตร์ ม.2
+            </span>
+            <h1 class="text-3xl sm:text-4xl md:text-5xl font-bold mb-3 sm:mb-4 drop-shadow-md">งานและพลังงาน</h1>
+            <p class="text-base sm:text-lg md:text-xl opacity-90 mb-2">Work and Energy</p>
+            <div class="mt-4 pt-4 border-t border-white/20 inline-block">
+                <p class="text-sm sm:text-base font-medium opacity-90"><i class="fas fa-chalkboard-teacher mr-2"></i>ครูผู้สอน: นายวัขรพล</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow w-full max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-10">
+        
+        <!-- Learn Section -->
+        <section class="bg-white rounded-2xl sm:rounded-3xl shadow-md sm:shadow-lg p-5 sm:p-8 mb-8 sm:mb-12 border border-slate-100">
+            <div class="flex items-center mb-6">
+                <div class="bg-blue-100 p-3 rounded-lg mr-4 text-blue-600">
+                    <i class="fas fa-book-open text-xl sm:text-2xl"></i>
+                </div>
+                <h2 class="text-2xl sm:text-3xl font-bold text-slate-800">บทเรียน (Learn)</h2>
+            </div>
+            <p class="text-slate-600 mb-6 sm:mb-8 text-sm sm:text-base leading-relaxed">
+                ทบทวนความรู้พื้นฐานเรื่อง <strong>งานและพลังงาน</strong> ทำความเข้าใจเกี่ยวกับการเกิดงาน กำลัง พลังงานศักย์โน้มถ่วง และพลังงานจลน์ ศึกษาตัวอย่างด้านล่างก่อนเริ่มทำแบบทดสอบ
+            </p>
+            
+            <div id="examples-container" class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
+                <!-- Examples will be dynamically injected here -->
+            </div>
+        </section>
+
+        <!-- Quiz Section -->
+        <section class="bg-white rounded-2xl sm:rounded-3xl shadow-md sm:shadow-lg p-5 sm:p-8 border border-slate-100 border-t-4 border-t-blue-500">
+            <div class="flex items-center mb-6 sm:mb-8 pb-4 border-b border-slate-100">
+                <div class="bg-amber-100 p-3 rounded-lg mr-4 text-amber-600 relative">
+                    <i class="fas fa-gamepad text-xl sm:text-2xl relative z-10"></i>
+                    <span class="absolute -top-1 -right-1 flex h-3 w-3">
+                      <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
+                      <span class="relative inline-flex rounded-full h-3 w-3 bg-amber-500"></span>
+                    </span>
+                </div>
+                <h2 class="text-2xl sm:text-3xl font-bold text-slate-800">ทดสอบความเข้าใจ (Quiz)</h2>
+            </div>
+            
+            <div class="bg-slate-50 rounded-xl sm:rounded-2xl p-4 sm:p-6 mb-6 border border-slate-200">
+                <div class="flex items-center justify-between mb-4">
+                    <span class="bg-blue-600 text-white text-xs sm:text-sm font-bold px-3 py-1 rounded-full shadow-sm" id="question-badge">
+                        สถานการณ์
+                    </span>
+                    <button onclick="generateQuiz()" class="text-blue-500 hover:text-blue-700 text-sm transition-colors flex items-center">
+                        <i class="fas fa-sync-alt mr-1"></i> เปลี่ยนโจทย์
+                    </button>
+                </div>
+                <p id="scenario-text" class="text-base sm:text-lg md:text-xl text-slate-800 font-medium leading-relaxed"></p>
+            </div>
+
+            <div class="max-w-md mx-auto">
+                <label for="user-answer" class="block text-sm font-semibold text-slate-700 mb-2">คำตอบของคุณ:</label>
+                <div class="relative">
+                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                        <i class="fas fa-calculator text-slate-400"></i>
+                    </div>
+                    <input type="number" id="user-answer" 
+                        class="block w-full pl-10 pr-16 py-3 sm:py-4 border-2 border-slate-200 rounded-xl focus:ring-0 focus:border-blue-500 transition-colors text-lg" 
+                        placeholder="ระบุตัวเลข..." step="any">
+                    <div class="absolute inset-y-0 right-0 pr-4 flex items-center pointer-events-none text-slate-500 font-medium" id="input-unit">
+                        <!-- Unit injected by JS -->
+                    </div>
+                </div>
+                
+                <button onclick="checkAnswer()" 
+                    class="w-full mt-4 bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 sm:py-4 px-4 rounded-xl shadow-md hover:shadow-lg transition-all transform hover:-translate-y-0.5 active:translate-y-0">
+                    <i class="fas fa-check-circle mr-2"></i> ตรวจคำตอบ
+                </button>
+            </div>
+
+            <div id="result-div" class="mt-6 sm:mt-8 hidden animate-fade-in">
+                <!-- Result injected by JS -->
+            </div>
+        </section>
+        
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-800 text-slate-300 py-6 text-center mt-auto">
+        <p class="text-sm">สื่อการเรียนรู้แบบโต้ตอบ (Interactive Web) วิชา วิทยาศาสตร์ ม.2</p>
+        <p class="text-xs mt-1 opacity-75">ออกแบบสำหรับประกอบการสอน โดย นายวัขรพล</p>
+    </footer>
+
+    <!-- Custom Animation Styles -->
+    <style>
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.4s ease-out forwards;
+        }
+    </style>
+
+    <!-- Logic Script -->
+    <script>
+        // ข้อมูลเนื้อหา (Learn Section)
+        const exampleData = [
+            {
+                title: "1. การหางาน (Work)",
+                desc: "ออกแรง $50 \\text{ N}$ ดันกล่องไปตามพื้นราบได้ระยะทาง $4 \\text{ m}$ งานที่แรงนี้ทำมีค่าเท่าใด?",
+                solution: `
+                    <div class="text-sm space-y-1">
+                        <strong class="text-blue-700"><i class="fas fa-lightbulb mr-1"></i>วิธีทำ:</strong><br>
+                        จากสูตร $W = F \\times s$<br>
+                        แทนค่า $F = 50 \\text{ N}$, $s = 4 \\text{ m}$<br>
+                        $W = 50 \\times 4 = 200 \\text{ J}$<br>
+                        <strong class="text-green-700"><i class="fas fa-check mr-1"></i>ตอบ:</strong> งานที่ทำได้คือ $200$ จูล
+                    </div>
+                `
+            },
+            {
+                title: "2. การหากำลัง (Power)",
+                desc: "เครื่องจักรทำงานได้ $1,000 \\text{ J}$ ในเวลา $10 \\text{ s}$ เครื่องจักรนี้มีกำลังเท่าใด?",
+                solution: `
+                    <div class="text-sm space-y-1">
+                        <strong class="text-blue-700"><i class="fas fa-lightbulb mr-1"></i>วิธีทำ:</strong><br>
+                        จากสูตร $P = \\frac{W}{t}$<br>
+                        แทนค่า $W = 1000 \\text{ J}$, $t = 10 \\text{ s}$<br>
+                        $P = \\frac{1000}{10} = 100 \\text{ W}$<br>
+                        <strong class="text-green-700"><i class="fas fa-check mr-1"></i>ตอบ:</strong> เครื่องจักรมีกำลัง $100$ วัตต์
+                    </div>
+                `
+            },
+            {
+                title: "3. พลังงานศักย์โน้มถ่วง (Potential Energy)",
+                desc: "นกมวล $2 \\text{ kg}$ บินอยู่ที่ความสูง $10 \\text{ m}$ จากพื้นดิน พลังงานศักย์เป็นเท่าใด? (กำหนด $g = 10 \\text{ m/s}^2$)",
+                solution: `
+                    <div class="text-sm space-y-1">
+                        <strong class="text-blue-700"><i class="fas fa-lightbulb mr-1"></i>วิธีทำ:</strong><br>
+                        จากสูตร $E_p = mgh$<br>
+                        แทนค่า $m = 2 \\text{ kg}$, $g = 10 \\text{ m/s}^2$, $h = 10 \\text{ m}$<br>
+                        $E_p = 2 \\times 10 \\times 10 = 200 \\text{ J}$<br>
+                        <strong class="text-green-700"><i class="fas fa-check mr-1"></i>ตอบ:</strong> นกมีพลังงานศักย์โน้มถ่วง $200$ จูล
+                    </div>
+                `
+            },
+            {
+                title: "4. พลังงานจลน์ (Kinetic Energy)",
+                desc: "รถยนต์มวล $1,000 \\text{ kg}$ วิ่งด้วยความเร็ว $10 \\text{ m/s}$ รถยนต์มีพลังงานจลน์เท่าใด?",
+                solution: `
+                    <div class="text-sm space-y-1">
+                        <strong class="text-blue-700"><i class="fas fa-lightbulb mr-1"></i>วิธีทำ:</strong><br>
+                        จากสูตร $E_k = \\frac{1}{2}mv^2$<br>
+                        แทนค่า $m = 1000 \\text{ kg}$, $v = 10 \\text{ m/s}$<br>
+                        $E_k = \\frac{1}{2}(1000)(10)^2 = 500 \\times 100 = 50,000 \\text{ J}$<br>
+                        <strong class="text-green-700"><i class="fas fa-check mr-1"></i>ตอบ:</strong> รถยนต์มีพลังงานจลน์ $50,000$ จูล
+                    </div>
+                `
+            },
+            {
+                title: "5. งานจากการยกของต้านแรงโน้มถ่วง",
+                desc: "นักเรียนยกกล่องมวล $5 \\text{ kg}$ ขึ้นชั้นสองสูง $4 \\text{ m}$ ต้องทำงานเท่าใด? (กำหนด $g = 10 \\text{ m/s}^2$)",
+                solution: `
+                    <div class="text-sm space-y-1">
+                        <strong class="text-blue-700"><i class="fas fa-lightbulb mr-1"></i>วิธีทำ:</strong><br>
+                        งานในการยกของ = พลังงานศักย์ที่เปลี่ยนไป<br>
+                        จากสูตร $W = mgh$<br>
+                        แทนค่า $m = 5 \\text{ kg}$, $g = 10 \\text{ m/s}^2$, $h = 4 \\text{ m}$<br>
+                        $W = 5 \\times 10 \\times 4 = 200 \\text{ J}$<br>
+                        <strong class="text-green-700"><i class="fas fa-check mr-1"></i>ตอบ:</strong> ต้องทำงาน $200$ จูล
+                    </div>
+                `
+            }
+        ];
+
+        // ฐานโจทย์ (Quiz Scenarios)
+        const scenariosBase = [
+            {
+                text: "นักเรียนออกแรง [N] นิวตัน ผลักรถเข็นไปข้างหน้าได้ระยะทาง 10 เมตร ได้งานทั้งหมดกี่จูล?",
+                unit: "N",
+                ansUnit: "J",
+                calc: (n) => n * 10,
+                formula: "$$W = Fs = [N] \\times 10 = {ans} \\text{ J}$$"
+            },
+            {
+                text: "ปั้นจั่นก่อสร้างทำงานได้ [N] จูล ในเวลา 20 วินาที ปั้นจั่นนี้มีกำลังกี่วัตต์?",
+                unit: "J",
+                ansUnit: "W",
+                calc: (n) => n / 20,
+                formula: "$$P = \\frac{W}{t} = \\frac{[N]}{20} = {ans} \\text{ W}$$"
+            },
+            {
+                text: "ลูกบอลลูกหนึ่งมีมวล 2 กิโลกรัม ถูกเตะกลิ้งไปบนพื้นด้วยความเร็ว [N] เมตร/วินาที พลังงานจลน์ของลูกบอลคือกี่จูล?",
+                unit: "m/s",
+                ansUnit: "J",
+                calc: (n) => 0.5 * 2 * n * n,
+                formula: "$$E_k = \\frac{1}{2}mv^2 = \\frac{1}{2}(2)([N])^2 = {ans} \\text{ J}$$"
+            },
+            {
+                text: "กระถางต้นไม้มวล [N] กิโลกรัม ถูกยกไปวางบนระเบียงสูง 5 เมตร (กำหนด $g = 10 \\text{ m/s}^2$) พลังงานศักย์โน้มถ่วงเพิ่มขึ้นกี่จูล?",
+                unit: "kg",
+                ansUnit: "J",
+                calc: (n) => n * 10 * 5,
+                formula: "$$E_p = mgh = [N](10)(5) = {ans} \\text{ J}$$"
+            },
+            {
+                text: "รถยนต์คันหนึ่งออกแรงขับเคลื่อน [N] นิวตัน ทำให้รถวิ่งด้วยความเร็วคงที่ 15 เมตร/วินาที กำลังของเครื่องยนต์คือกี่วัตต์?",
+                unit: "N",
+                ansUnit: "W",
+                calc: (n) => n * 15,
+                formula: "$$P = Fv = [N] \\times 15 = {ans} \\text{ W}$$"
+            },
+            {
+                text: "หากต้องการดึงวัตถุให้ได้งาน [N] จูล โดยลากไปตามพื้นราบเป็นระยะทาง 4 เมตร จะต้องใช้แรงดึงกี่นิวตัน?",
+                unit: "J",
+                ansUnit: "N",
+                calc: (n) => n / 4,
+                formula: "$$F = \\frac{W}{s} = \\frac{[N]}{4} = {ans} \\text{ N}$$"
+            },
+            {
+                text: "ก้อนหินมวล [N] กิโลกรัม ตกจากตึกสูง 20 เมตร ขณะกระทบพื้นดินจะมีพลังงานจลน์กี่จูล? (ใบ้: พลังงานจลน์ขณะกระทบพื้น = พลังงานศักย์ที่จุดสูงสุด, กำหนด $g=10 \\text{ m/s}^2$)",
+                unit: "kg",
+                ansUnit: "J",
+                calc: (n) => n * 10 * 20,
+                formula: "$$E_k = E_p = mgh = [N](10)(20) = {ans} \\text{ J}$$"
+            },
+            {
+                text: "ชายคนหนึ่งยกกระเป๋ามวล 5 กิโลกรัม ขึ้นบันไดสูง [N] เมตร ชายคนนี้ทำงานกี่จูล? (กำหนด $g=10 \\text{ m/s}^2$)",
+                unit: "m",
+                ansUnit: "J",
+                calc: (n) => 5 * 10 * n,
+                formula: "$$W = mgh = 5(10)[N] = {ans} \\text{ J}$$"
+            }
+        ];
+
+        // State variables
+        let currentScenarioIndex = 0;
+        let currentN = 0;
+
+        // เรนเดอร์ส่วนเนื้อหาเรียนรู้
+        function renderExamples() {
+            const container = document.getElementById('examples-container');
+            let html = '';
+            
+            exampleData.forEach((ex, idx) => {
+                html += `
+                    <div class="bg-white border-2 border-slate-100 p-4 sm:p-5 rounded-xl hover:border-blue-300 transition-colors shadow-sm">
+                        <h3 class="font-bold text-lg sm:text-xl text-blue-800 mb-2">${ex.title}</h3>
+                        <p class="text-slate-700 text-sm sm:text-base mb-3 leading-relaxed">${ex.desc}</p>
+                        <div class="bg-slate-50 p-3 sm:p-4 rounded-lg border border-slate-200 mt-2">
+                            ${ex.solution}
+                        </div>
+                    </div>
+                `;
+            });
+            
+            container.innerHTML = html;
+        }
+
+        // สุ่มโจทย์ใหม่
+        function generateQuiz() {
+            document.getElementById('result-div').classList.add('hidden');
+            document.getElementById('user-answer').value = '';
+            
+            // สุ่มเลือกสถานการณ์
+            currentScenarioIndex = Math.floor(Math.random() * scenariosBase.length);
+            const scenario = scenariosBase[currentScenarioIndex];
+            
+            // สุ่มตัวเลข N (ช่วง 10 ถึง 100)
+            currentN = Math.floor(Math.random() * 91) + 10;
+            
+            // แทนค่า [N] ในโจทย์
+            const finalQuestion = scenario.text.replace(/\[N\]/g, `<span class="text-blue-600 font-bold bg-blue-100 px-2 py-0.5 rounded mx-1">${currentN}</span>`);
+            
+            document.getElementById('scenario-text').innerHTML = finalQuestion;
+            document.getElementById('input-unit').innerText = scenario.ansUnit;
+            
+            // อัปเดต UI badge
+            document.getElementById('question-badge').innerHTML = `<i class="fas fa-question-circle mr-1"></i>ข้อที่ ${currentScenarioIndex + 1}`;
+        }
+
+        // ฟังก์ชันตรวจคำตอบ
+        function checkAnswer() {
+            const userAnsStr = document.getElementById('user-answer').value;
+            const userAns = parseFloat(userAnsStr);
+            
+            if (isNaN(userAns)) {
+                alert('กรุณากรอกตัวเลขคำตอบให้ถูกต้องครับ');
+                return;
+            }
+
+            const scenario = scenariosBase[currentScenarioIndex];
+            const correctAns = scenario.calc(currentN);
+            
+            // อนุโลมความคลาดเคลื่อนทศนิยมเล็กน้อย
+            const isCorrect = Math.abs(userAns - correctAns) < 0.1;
+
+            const resultDiv = document.getElementById('result-div');
+            
+            // เตรียมสมการแสดงผล พร้อมแทนค่า [N] และ {ans}
+            const processedFormula = scenario.formula
+                                        .replace(/\[N\]/g, currentN)
+                                        .replace(/\{ans\}/g, correctAns.toLocaleString(undefined, {minimumFractionDigits:0, maximumFractionDigits:2}));
+            
+            let html = `
+                <div class="p-4 sm:p-6 rounded-xl sm:rounded-2xl ${isCorrect ? 'bg-green-50 border-2 border-green-200' : 'bg-red-50 border-2 border-red-200'}">
+                    <h3 class="text-lg sm:text-xl font-bold ${isCorrect ? 'text-green-700' : 'text-red-700'} mb-2 sm:mb-4 flex items-center justify-center">
+                        <i class="fas ${isCorrect ? 'fa-check-circle' : 'fa-times-circle'} mr-2 text-2xl"></i>
+                        ${isCorrect ? 'ถูกต้อง! เก่งมากครับ' : 'ยังไม่ถูกครับ ลองดูวิธีคิดด้านล่างนะ'}
+                    </h3>
+                    
+                    <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-inner mt-4">
+                        <p class="text-sm font-semibold text-slate-500 mb-2">สมการและวิธีคิด:</p>
+                        <div class="text-slate-800 text-center text-sm sm:text-base md:text-lg overflow-x-auto mathjax-loading py-2">
+                            ${processedFormula}
+                        </div>
+                    </div>
+                    
+                    <p class="text-slate-600 text-center text-sm sm:text-base mt-4">
+                        คำตอบที่ถูกต้องคือ <strong class="text-pink-600 text-lg">${correctAns.toLocaleString(undefined, {minimumFractionDigits:0, maximumFractionDigits:2})}</strong> ${scenario.ansUnit}
+                    </p>
+                    
+                    <div class="mt-6 text-center">
+                         <button onclick="generateQuiz()" class="bg-slate-800 hover:bg-slate-700 text-white font-medium py-2 px-6 rounded-lg transition-colors text-sm shadow-md">
+                            <i class="fas fa-arrow-right mr-2"></i>ทำข้อต่อไป
+                        </button>
+                    </div>
+                </div>
+            `;
+
+            resultDiv.innerHTML = html;
+            resultDiv.classList.remove('hidden');
+
+            setTimeout(() => {
+                resultDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }, 100);
+
+            // Re-render MathJax
+            const formulaDiv = resultDiv.querySelector('.mathjax-loading');
+            if (formulaDiv) {
+                typesetMath(formulaDiv);
+            }
+        }
+
+        // ฟังก์ชันสั่ง MathJax ให้ Render LaTeX
+        function typesetMath(element = null) {
+            if (window.MathJax && window.MathJax.typesetPromise) {
+                if (element) {
+                    MathJax.typesetPromise([element]).catch((err) => console.log(err.message));
+                } else {
+                    MathJax.typesetPromise().catch((err) => console.log(err.message));
+                }
+            }
+        }
+
+        // เริ่มต้นการทำงานเมื่อโหลดหน้าเว็บ
+        document.addEventListener('DOMContentLoaded', () => {
+            // สร้าง UI
+            renderExamples();
+            generateQuiz();
+            
+            // Render MathJax ทั้งหน้าหลังจากสร้าง UI เสร็จ
+            setTimeout(() => {
+                typesetMath();
+            }, 100);
+            
+            // กด Enter ในช่อง input เพื่อตอบ
+            document.getElementById('user-answer').addEventListener('keypress', function (e) {
+                if (e.key === 'Enter') {
+                    checkAnswer();
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>
