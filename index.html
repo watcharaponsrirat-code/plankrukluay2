@@ -16,20 +16,17 @@
     <!-- Font Awesome for Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
-    <!-- ตั้งค่า MathJax V3 ก่อนโหลด Script -->
+    <!-- ตั้งค่า MathJax V3 -->
     <script>
         window.MathJax = {
             tex: {
                 inlineMath: [['$', '$'], ['\\(', '\\)']],
                 displayMath: [['$$', '$$'], ['\\[', '\\]']],
                 processEscapes: true
-            },
-            startup: {
-                typeset: false // ปิดการ typeset อัตโนมัติ เพื่อให้เราสั่งเองตอนข้อมูลพร้อม
             }
         };
     </script>
-    <!-- MathJax for LaTeX Rendering -->
+    <!-- โหลด MathJax แบบ async -->
     <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 
     <style>
@@ -400,34 +397,33 @@
                 resultDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
             }, 100);
 
-            // Re-render MathJax
+            // สั่ง Re-render MathJax เฉพาะจุดที่เฉลย
             const formulaDiv = resultDiv.querySelector('.mathjax-loading');
             if (formulaDiv) {
                 typesetMath(formulaDiv);
             }
         }
 
-        // ฟังก์ชันสั่ง MathJax ให้ Render LaTeX
+        // ฟังก์ชันสั่ง MathJax ให้ Render LaTeX (แบบมีระบบ Polling รอโหลด)
         function typesetMath(element = null) {
-            if (window.MathJax && window.MathJax.typesetPromise) {
-                if (element) {
-                    MathJax.typesetPromise([element]).catch((err) => console.log(err.message));
-                } else {
-                    MathJax.typesetPromise().catch((err) => console.log(err.message));
-                }
+            if (typeof MathJax !== 'undefined' && MathJax.typesetPromise) {
+                // เคลียร์คิวเดิมก่อนป้องกันบัคซ้อนทับ และสั่งเรนเดอร์ใหม่
+                MathJax.typesetClear();
+                MathJax.typesetPromise(element ? [element] : []).catch((err) => console.log(err.message));
+            } else {
+                // ถ้าสคริปต์ MathJax ยังโหลดมาไม่ทัน ให้รอ 500ms แล้วลองเรียกตัวเองใหม่
+                setTimeout(() => typesetMath(element), 500);
             }
         }
 
         // เริ่มต้นการทำงานเมื่อโหลดหน้าเว็บ
         document.addEventListener('DOMContentLoaded', () => {
-            // สร้าง UI
+            // สร้างเนื้อหาและ UI เข้าไปในเว็บก่อน
             renderExamples();
             generateQuiz();
             
-            // Render MathJax ทั้งหน้าหลังจากสร้าง UI เสร็จ
-            setTimeout(() => {
-                typesetMath();
-            }, 100);
+            // สั่งให้ตรวจสอบและเรนเดอร์สมการ (ฟังก์ชันจะรอให้ MathJax โหลดเสร็จอัตโนมัติ)
+            typesetMath();
             
             // กด Enter ในช่อง input เพื่อตอบ
             document.getElementById('user-answer').addEventListener('keypress', function (e) {
